@@ -1,0 +1,89 @@
+<%- include('../partials/cabecalho.ejs') %>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <h1 class="h3 mb-0">Receitas</h1>
+  <a href="/receita/add" class="btn btn-primary">Cadastrar receita</a>
+</div>
+
+<form method="post" action="/receita/lst" class="row g-3 align-items-end bg-white border rounded p-3 mb-4" role="search">
+  <label class="col-md-4">Nome
+    <input class="form-control" name="nome" maxlength="50" value="<%= filtro.nome %>">
+  </label>
+  <label class="col-6 col-md-2">Técnica
+    <select class="form-select" name="tecnica">
+      <option value="">Todas</option>
+      <% tecnicas.forEach(t => { %><option <%= filtro.tecnica === t ? 'selected' : '' %>><%= t %></option><% }) %>
+    </select>
+  </label>
+  <label class="col-6 col-md-2">Dificuldade
+    <select class="form-select" name="dificuldade">
+      <option value="">Todas</option>
+      <% dificuldades.forEach(d => { %><option <%= filtro.dificuldade === d ? 'selected' : '' %>><%= d %></option><% }) %>
+    </select>
+  </label>
+  <label class="col-6 col-md-2">Descritor
+    <select class="form-select" name="descritor">
+      <option value="">Todos</option>
+      <% descritores.forEach(d => { %><option <%= filtro.descritor === d ? 'selected' : '' %>><%= d %></option><% }) %>
+    </select>
+  </label>
+  <label class="col-6 col-md-2">Ingrediente
+    <select class="form-select" name="ingrediente">
+      <option value="">Todos</option>
+      <% ingredientes.forEach(i => { %><option value="<%= i._id %>" <%= filtro.ingrediente === String(i._id) ? 'selected' : '' %>><%= i.nome %></option><% }) %>
+    </select>
+  </label>
+  <div class="col-12 d-flex gap-2">
+    <button class="btn btn-primary">Buscar</button>
+    <a href="/receita/lst" class="btn btn-outline-secondary">Limpar</a>
+  </div>
+</form>
+
+<% if (receitas.length === 0) { %>
+  <p class="alert alert-info"><%= filtrando ? 'Nenhuma receita encontrada.' : 'Nenhuma receita cadastrada.' %></p>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Categoria</th>
+          <th>Técnica</th>
+          <th>Dificuldade</th>
+          <th>Descritores</th>
+          <th>Copo</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% receitas.forEach(r => { %>
+          <tr>
+            <td><%= r.nome %></td>
+            <td><%= r.categoria %></td>
+            <td><%= r.tecnica %></td>
+            <td><%= r.dificuldade %></td>
+            <td><%= r.descritores.join(', ') %></td>
+            <td>
+              <% r.utensilios.forEach(u => { %>
+                <% if (u && u.tipo === 'Copo') { %>
+                  <div><%= u.nome %></div>
+                <% } %>
+              <% }) %>
+            </td>
+            <td>
+              <div class="d-flex gap-1">
+                <a href="/receita/<%= r._id %>" class="btn btn-sm btn-outline-primary">Ver</a>
+                <a href="/receita/edt/<%= r._id %>" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <form method="post" action="/receita/del/<%= r._id %>" data-confirmar="Excluir a receita &quot;<%= r.nome %>&quot; e todos os seus passos?" onsubmit="return confirm(this.dataset.confirmar)">
+                  <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/rodape.ejs') %>

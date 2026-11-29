@@ -1,0 +1,81 @@
+<%- include('../partials/cabecalho.ejs') %>
+
+<h1 class="h3"><%= receita.nome %></h1>
+<p><%= receita.descricao %></p>
+<dl class="row">
+  <dt class="col-sm-3">Categoria</dt><dd class="col-sm-9"><%= receita.categoria %></dd>
+  <dt class="col-sm-3">Técnica de preparo</dt><dd class="col-sm-9"><%= receita.tecnica %></dd>
+  <dt class="col-sm-3">Dificuldade</dt><dd class="col-sm-9"><%= receita.dificuldade %></dd>
+  <dt class="col-sm-3">Guarnição</dt><dd class="col-sm-9"><%= receita.guarnicao %></dd>
+  <dt class="col-sm-3">Descritores</dt><dd class="col-sm-9"><%= receita.descritores.join(', ') %></dd>
+  <dt class="col-sm-3">Data de cadastro</dt><dd class="col-sm-9"><%= receita.dataCadastro.toLocaleDateString('pt-BR') %></dd>
+</dl>
+
+<div class="d-flex gap-2 mb-4">
+  <a href="/receita/edt/<%= receita._id %>" class="btn btn-outline-secondary">Editar receita</a>
+  <form method="post" action="/receita/del/<%= receita._id %>" data-confirmar="Excluir a receita &quot;<%= receita.nome %>&quot; e todos os seus passos?" onsubmit="return confirm(this.dataset.confirmar)">
+    <button class="btn btn-outline-danger">Excluir receita</button>
+  </form>
+</div>
+
+<h2 class="h5">Ingredientes e dosagens</h2>
+<ul>
+  <% receita.ingredientes.forEach(i => { %>
+    <li><%= i.ingrediente ? i.ingrediente.nome : '(ingrediente removido)' %> - <%= i.quantidade %> <%= i.unidade %></li>
+  <% }) %>
+</ul>
+
+<h2 class="h5">Utensílios</h2>
+<ul>
+  <% receita.utensilios.filter(Boolean).forEach(u => { %>
+    <li><%= u.nome %></li>
+  <% }) %>
+</ul>
+
+<h2 class="h5">Modo de preparo</h2>
+<% if (passos.length === 0) { %>
+  <p class="alert alert-info">Nenhum passo cadastrado.</p>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead>
+        <tr><th>Ordem</th><th>Descrição</th><th>Dica</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        <% passos.forEach(passo => { %>
+          <tr>
+            <td><%= passo.ordem %></td>
+            <td><%= passo.descricao %></td>
+            <td><%= passo.dica %></td>
+            <td>
+              <div class="d-flex gap-1">
+                <a href="/passo/edt/<%= passo._id %>" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <form method="post" action="/passo/del/<%= passo._id %>" data-confirmar="Excluir o passo <%= passo.ordem %>?" onsubmit="return confirm(this.dataset.confirmar)">
+                  <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<h2 class="h5 mt-4">Adicionar passo</h2>
+<form method="post" action="/receita/<%= receita._id %>/passo" class="row g-3 bg-white border rounded p-3 mb-4">
+  <label class="col-md-2">Ordem
+    <input class="form-control" type="number" name="ordem" min="1" value="<%= passos.length + 1 %>" required>
+  </label>
+  <label class="col-md-10">Descrição do passo
+    <textarea class="form-control" name="descricao" rows="2" required></textarea>
+  </label>
+  <label class="col-12">Dica
+    <input class="form-control" name="dica">
+  </label>
+  <div class="col-12"><button class="btn btn-primary">Salvar passo</button></div>
+</form>
+
+<a href="/receita/lst" class="btn btn-outline-secondary">Voltar à lista de receitas</a>
+
+<%- include('../partials/rodape.ejs') %>

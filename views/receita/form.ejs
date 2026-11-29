@@ -1,0 +1,90 @@
+<%- include('../partials/cabecalho.ejs') %>
+
+<h1 class="h3 mb-4"><%= titulo %></h1>
+
+<% if (ingredientes.length === 0 || utensilios.length === 0) { %>
+  <p class="alert alert-info">Cadastre ingredientes e utensílios antes de cadastrar uma receita.</p>
+  <a href="/ingrediente/add" class="btn btn-primary">Cadastrar ingrediente</a>
+  <a href="/utensilio/add" class="btn btn-outline-primary">Cadastrar utensílio</a>
+<% } else { %>
+  <%
+    // Na edição, marca os valores já salvos na receita.
+    const marcados = receita.descritores || [];
+    const utensiliosMarcados = (receita.utensilios || []).map(String);
+    const dosagem = id => (receita.ingredientes || []).find(i => String(i.ingrediente) === String(id));
+  %>
+  <form method="post" action="<%= acao %>" class="row g-3 bg-white border rounded p-3">
+    <label class="col-md-6">Nome
+      <input class="form-control" name="nome" value="<%= receita.nome %>" required>
+    </label>
+    <label class="col-md-6">Categoria
+      <input class="form-control" name="categoria" value="<%= receita.categoria %>" required>
+    </label>
+    <label class="col-12">Descrição
+      <textarea class="form-control" name="descricao" rows="2"><%= receita.descricao %></textarea>
+    </label>
+    <label class="col-md-6">Técnica de preparo
+      <select class="form-select" name="tecnica" required>
+        <% tecnicas.forEach(tecnica => { %>
+          <option <%= receita.tecnica === tecnica ? 'selected' : '' %>><%= tecnica %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label class="col-md-6">Dificuldade
+      <select class="form-select" name="dificuldade" required>
+        <% dificuldades.forEach(dificuldade => { %>
+          <option <%= receita.dificuldade === dificuldade ? 'selected' : '' %>><%= dificuldade %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label class="col-12">Guarnição
+      <input class="form-control" name="guarnicao" value="<%= receita.guarnicao %>">
+    </label>
+    <label class="col-md-6">Descritores
+      <select class="form-select" name="descritores" multiple required>
+        <% descritores.forEach(descritor => { %>
+          <option <%= marcados.includes(descritor) ? 'selected' : '' %>><%= descritor %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label class="col-md-6">Utensílios
+      <select class="form-select" name="utensilios" multiple required>
+        <% utensilios.forEach(utensilio => { %>
+          <option value="<%= utensilio._id %>" <%= utensiliosMarcados.includes(String(utensilio._id)) ? 'selected' : '' %>><%= utensilio.nome %></option>
+        <% }) %>
+      </select>
+    </label>
+    <p class="col-12 small text-secondary mb-0">Use Ctrl ou Command para selecionar mais de um descritor ou utensílio.</p>
+
+    <section class="col-12">
+      <h2 class="h5">Ingredientes e dosagens</h2>
+      <p>Preencha a quantidade somente dos ingredientes usados nesta receita.</p>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr><th>Ingrediente</th><th>Quantidade</th><th>Unidade</th></tr>
+          </thead>
+          <tbody>
+            <% ingredientes.forEach((ingrediente, indice) => { const usado = dosagem(ingrediente._id); %>
+              <tr>
+                <td>
+                  <%= ingrediente.nome %>
+                  <input type="hidden" name="ingredientes[<%= indice %>][ingrediente]" value="<%= ingrediente._id %>">
+                </td>
+                <td><input class="form-control" type="number" name="ingredientes[<%= indice %>][quantidade]" min="0" step="any" value="<%= usado ? usado.quantidade : '' %>" aria-label="Quantidade de <%= ingrediente.nome %>"></td>
+                <td><input class="form-control" name="ingredientes[<%= indice %>][unidade]" value="<%= usado ? usado.unidade : ingrediente.unidadeMedida %>" aria-label="Unidade de <%= ingrediente.nome %>"></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="col-12 d-flex gap-2">
+      <button class="btn btn-primary">Salvar</button>
+      <a href="/receita/lst" class="btn btn-outline-secondary">Voltar à lista</a>
+    </div>
+  </form>
+<% } %>
+
+<%- include('../partials/rodape.ejs') %>

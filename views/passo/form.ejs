@@ -1,0 +1,22 @@
+<%- include('../partials/cabecalho.ejs') %>
+
+<h1 class="h3 mb-1">Editar passo</h1>
+<p class="text-secondary mb-4">Receita: <a href="/receita/<%= passo.receita._id %>"><%= passo.receita.nome %></a></p>
+
+<form method="post" action="/passo/edt/<%= passo._id %>" class="row g-3 bg-white border rounded p-3">
+  <label class="col-md-2">Ordem
+    <input class="form-control" type="number" name="ordem" min="1" value="<%= passo.ordem %>" required>
+  </label>
+  <label class="col-md-10">Descrição do passo
+    <textarea class="form-control" name="descricao" rows="2" required><%= passo.descricao %></textarea>
+  </label>
+  <label class="col-12">Dica
+    <input class="form-control" name="dica" value="<%= passo.dica %>">
+  </label>
+  <div class="col-12 d-flex gap-2">
+    <button class="btn btn-primary">Salvar</button>
+    <a href="/receita/<%= passo.receita._id %>" class="btn btn-outline-secondary">Voltar à receita</a>
+  </div>
+</form>
+
+<%- include('../partials/rodape.ejs') %>
