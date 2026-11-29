@@ -1,0 +1,12 @@
+# MongoDB local para desenvolvimento (usado com .env.development)
+services:
+  mongo:
+    image: mongo:8
+    container_name: drinkete-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-dados:/data/db
+
+volumes:
+  mongo-dados:
