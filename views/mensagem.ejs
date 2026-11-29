@@ -1,0 +1,7 @@
+<%- include('partials/cabecalho.ejs') %>
+
+<h1 class="h3 mb-4"><%= titulo %></h1>
+<p class="alert alert-<%= tipo %>" role="<%= tipo === 'success' ? 'status' : 'alert' %>"><%= texto %></p>
+<a href="<%= voltar %>" class="btn btn-primary"><%= textoVoltar %></a>
+
+<%- include('partials/rodape.ejs') %>
