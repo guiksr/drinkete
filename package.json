@@ -1,0 +1,18 @@
+{
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --env-file=.env.development --watch index.js",
+    "dev:atlas": "node --env-file=.env --watch index.js",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "ejs": "3.1.10",
+    "mongoose": "8.19.1"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}
