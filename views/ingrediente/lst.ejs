@@ -1,0 +1,72 @@
+<%- include('../partials/cabecalho.ejs') %>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <h1 class="h3 mb-0">Ingredientes</h1>
+  <a href="/ingrediente/add" class="btn btn-primary">Cadastrar ingrediente</a>
+</div>
+
+<form method="post" action="/ingrediente/lst" class="row g-3 align-items-end bg-white border rounded p-3 mb-4" role="search">
+  <label class="col-md-5">Nome
+    <input class="form-control" name="nome" maxlength="50" value="<%= filtro.nome %>">
+  </label>
+  <label class="col-md-3">Categoria
+    <select class="form-select" name="categoria">
+      <option value="">Todas</option>
+      <% categorias.forEach(c => { %>
+        <option <%= filtro.categoria === c ? 'selected' : '' %>><%= c %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label class="col-md-2">Álcool
+    <select class="form-select" name="alcool">
+      <option value="">Todos</option>
+      <option value="com" <%= filtro.alcool === 'com' ? 'selected' : '' %>>Alcoólico</option>
+      <option value="sem" <%= filtro.alcool === 'sem' ? 'selected' : '' %>>Sem álcool</option>
+    </select>
+  </label>
+  <div class="col-md-2 d-flex gap-2">
+    <button class="btn btn-primary">Buscar</button>
+    <a href="/ingrediente/lst" class="btn btn-outline-secondary">Limpar</a>
+  </div>
+</form>
+
+<% if (ingredientes.length === 0) { %>
+  <p class="alert alert-info"><%= filtrando ? 'Nenhum ingrediente encontrado.' : 'Nenhum ingrediente cadastrado.' %></p>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Categoria</th>
+          <th>Teor alcoólico (% vol.)</th>
+          <th>Unidade de medida</th>
+          <th>Observação</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% ingredientes.forEach(i => { %>
+          <tr>
+            <td><%= i.nome %></td>
+            <td><%= i.categoria %></td>
+            <td><%= i.teorAlcoolico %></td>
+            <td><%= i.unidadeMedida %></td>
+            <td><%= i.observacao %></td>
+            <td>
+              <div class="d-flex gap-1">
+                <a href="/ingrediente/<%= i._id %>" class="btn btn-sm btn-outline-primary">Ver</a>
+                <a href="/ingrediente/edt/<%= i._id %>" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <form method="post" action="/ingrediente/del/<%= i._id %>" data-confirmar="Excluir o ingrediente &quot;<%= i.nome %>&quot;?" onsubmit="return confirm(this.dataset.confirmar)">
+                  <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/rodape.ejs') %>

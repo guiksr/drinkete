@@ -1,0 +1,31 @@
+<%- include('../partials/cabecalho.ejs') %>
+
+<h1 class="h3 mb-4"><%= titulo %></h1>
+<form method="post" action="<%= acao %>" class="row g-3 bg-white border rounded p-3">
+  <label class="col-md-6">Nome
+    <input class="form-control" name="nome" value="<%= ingrediente.nome %>" required>
+  </label>
+  <label class="col-md-6">Categoria
+    <select class="form-select" name="categoria" required>
+      <% categorias.forEach(categoria => { %>
+        <option <%= ingrediente.categoria === categoria ? 'selected' : '' %>><%= categoria %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label class="col-md-6">Teor alcoólico (% vol.)
+    <input class="form-control" type="number" name="teorAlcoolico" min="0" max="100" step="any" value="<%= ingrediente.teorAlcoolico %>" required>
+  </label>
+  <label class="col-md-6">Unidade de medida
+    <input class="form-control" name="unidadeMedida" value="<%= ingrediente.unidadeMedida %>" required>
+  </label>
+  <label class="col-12">Observação
+    <textarea class="form-control" name="observacao" rows="2"><%= ingrediente.observacao %></textarea>
+  </label>
+
+  <div class="col-12 d-flex gap-2">
+    <button class="btn btn-primary">Salvar</button>
+    <a href="/ingrediente/lst" class="btn btn-outline-secondary">Voltar à lista</a>
+  </div>
+</form>
+
+<%- include('../partials/rodape.ejs') %>
