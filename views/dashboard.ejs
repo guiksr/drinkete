@@ -1,0 +1,48 @@
+<%- include('partials/cabecalho.ejs') %>
+
+<h1 class="h3 mb-4">Painel</h1>
+
+<% const indicadores = [
+  { titulo: 'Receitas', total: totalReceitas, lista: '/receita/lst', cadastro: '/receita/add' },
+  { titulo: 'Ingredientes', total: totalIngredientes, lista: '/ingrediente/lst', cadastro: '/ingrediente/add' },
+  { titulo: 'Utensílios', total: totalUtensilios, lista: '/utensilio/lst', cadastro: '/utensilio/add' }
+] %>
+
+<div class="row g-3 mb-4">
+  <% indicadores.forEach(ind => { %>
+    <div class="col-md-4">
+      <div class="bg-white border rounded p-3 h-100">
+        <h2 class="h5"><%= ind.titulo %></h2>
+        <p class="fs-2 fw-bold mb-3"><%= ind.total %></p>
+        <a href="<%= ind.lista %>" class="btn btn-outline-secondary">Ver lista</a>
+        <a href="<%= ind.cadastro %>" class="btn btn-primary">Cadastrar</a>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<h2 class="h5">Últimas receitas cadastradas</h2>
+<% if (ultimasReceitas.length === 0) { %>
+  <p class="alert alert-info">Nenhuma receita cadastrada.</p>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+      <thead>
+        <tr><th>Nome</th><th>Categoria</th><th>Técnica</th><th>Data de cadastro</th><th>Receita completa</th></tr>
+      </thead>
+      <tbody>
+        <% ultimasReceitas.forEach(r => { %>
+          <tr>
+            <td><%= r.nome %></td>
+            <td><%= r.categoria %></td>
+            <td><%= r.tecnica %></td>
+            <td><%= r.dataCadastro.toLocaleDateString('pt-BR') %></td>
+            <td><a href="/receita/<%= r._id %>">Ver detalhes e passos</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('partials/rodape.ejs') %>
