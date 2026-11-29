@@ -1,0 +1,29 @@
+<%- include('../partials/cabecalho.ejs') %>
+
+<h1 class="h3 mb-4"><%= utensilio.nome %></h1>
+<dl class="row">
+  <dt class="col-sm-3">Tipo</dt><dd class="col-sm-9"><%= utensilio.tipo %></dd>
+  <dt class="col-sm-3">Capacidade (ml)</dt><dd class="col-sm-9"><%= utensilio.capacidade %></dd>
+  <dt class="col-sm-3">Descrição</dt><dd class="col-sm-9"><%= utensilio.descricao %></dd>
+</dl>
+
+<h2 class="h5">Receitas que usam este utensílio</h2>
+<% if (receitas.length === 0) { %>
+  <p class="alert alert-info">Nenhuma receita usa este utensílio.</p>
+<% } else { %>
+  <ul>
+    <% receitas.forEach(r => { %>
+      <li><a href="/receita/<%= r._id %>"><%= r.nome %></a></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<div class="d-flex flex-wrap gap-2">
+  <a href="/utensilio/edt/<%= utensilio._id %>" class="btn btn-outline-secondary">Editar</a>
+  <form method="post" action="/utensilio/del/<%= utensilio._id %>" data-confirmar="Excluir o utensílio &quot;<%= utensilio.nome %>&quot;?" onsubmit="return confirm(this.dataset.confirmar)">
+    <button class="btn btn-outline-danger">Excluir</button>
+  </form>
+  <a href="/utensilio/lst" class="btn btn-outline-secondary">Voltar à lista</a>
+</div>
+
+<%- include('../partials/rodape.ejs') %>
